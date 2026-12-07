@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the repo code
+        uses: actions/checkout@v4
+
+      - name: Check page has a title
+        run: grep -q "<title>" index.html
+
+      - name: Check page has a heading
+        run: grep -q "<h1>" index.html
